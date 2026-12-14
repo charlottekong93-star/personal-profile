@@ -450,6 +450,15 @@
     letter-spacing: 0.05em;
   }
 
+  .project-context { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0; padding: 14px 16px; background: var(--bg-elevated); border-left: 2px solid var(--accent); }
+  .project-context a, .timeline-case-link { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .safety-risk-list { display: grid; gap: 3px; margin-bottom: 14px; }
+  .safety-risk-list > div { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .safety-risk-list b { font: 12px var(--mono); color: var(--accent-ink); }
+  .safety-mini-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .safety-mini-flow span { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; }
+  .safety-mini-flow i { font-style: normal; color: var(--accent-ink); }
+  .safety-detail-link { margin-top: 2px; font-weight: 600; }
   .project-body {
     display: flex; flex-direction: column;
     gap: 20px;
@@ -1063,10 +1072,25 @@
 
     <div class="projects">
 
-      <!-- Project 1 (was P·02) -->
-      <article class="project" data-project>
+      <!-- Content Safety Agent: independent project -->
+      <article class="project content-safety-project" data-project>
         <div class="project-meta">
           <div class="project-index">P · 01</div>
+          <div class="project-tags"><span class="project-tag level-1">内容安全</span><span class="project-tag level-2">AI Agent 搭建</span></div>
+        </div>
+        <div class="project-body">
+          <div><h3 class="project-title">内容治理 Agent</h3><div class="project-subtitle">用真实内容检验 Agent 审核的边界、漏放与误伤</div></div>
+          <p class="project-context">源于我在 TikTok 推动自动审核、管理人工审核的经历。<a href="#experience">查看相关经历 →</a></p>
+          <div class="project-block"><div class="project-block-label">Problem</div><div class="project-block-content">哪些内容适合交给 Agent 审？关键是<strong>少漏放风险，也少误伤正常表达</strong>；需要更多上下文的内容由人工负责。</div></div>
+          <div class="project-block"><div class="project-block-label">Action</div><div class="project-block-content"><div class="safety-risk-list"><div><b>01</b><span>站外交易导流</span></div><div><b>02</b><span>可能误导医疗、投资或购房决策的建议</span></div><div><b>03</b><span>针对具体人的攻击</span></div></div><div class="safety-mini-flow"><span>定清规则与分工</span><i>→</i><span>Agent 按原文判断</span><i>→</i><span>对答案，查漏放与误伤</span></div></div></div>
+          <div class="project-block"><div class="project-block-label">Result</div><div class="project-block-content">三轮离线测试后，固定规则下的<strong>12 条新拟样本，判定与建议动作均与人工答案一致（12/12）</strong>；真实公开内容仍待检验。</div></div>
+        </div>
+      </article>
+
+      <!-- Podcast Producer Agent -->
+      <article class="project" data-project>
+        <div class="project-meta">
+          <div class="project-index">P · 02</div>
           <div class="project-tags">
             <span class="project-tag level-1">AI Agent 搭建</span>
             <span class="project-tag level-2">Agent 工作流设计</span>
@@ -1159,7 +1183,7 @@
       <!-- Project 3 -->
       <article class="project" data-project>
         <div class="project-meta">
-          <div class="project-index">P · 02</div>
+          <div class="project-index">P · 03</div>
           <div class="project-tags">
             <span class="project-tag level-1">Tool Calling</span>
             <span class="project-tag">Agent 行为设计</span>
@@ -1214,7 +1238,7 @@
       <!-- Project 4 -->
       <article class="project" data-project>
         <div class="project-meta">
-          <div class="project-index">P · 03</div>
+          <div class="project-index">P · 04</div>
           <div class="project-tags">
             <span class="project-tag">Vibe Coding</span>
             <span class="project-tag">Shipped</span>
@@ -1451,6 +1475,12 @@
         podcastSubs: '350 人已订阅',
         podcastPlatform: '小宇宙'
       },
+      safety: {
+        tags: ['内容安全', 'AI Agent 搭建'], title: '内容治理 Agent', subtitle: '用真实内容检验 Agent 审核的边界、漏放与误伤',
+        context: '源于我在 TikTok 推动自动审核、管理人工审核的经历。<a href="#experience">查看相关经历 →</a>',
+        blocks: ['哪些内容适合交给 Agent 审？关键是<strong>少漏放风险，也少误伤正常表达</strong>；需要更多上下文的内容由人工负责。', '<div class="safety-risk-list"><div><b>01</b><span>站外交易导流</span></div><div><b>02</b><span>可能误导医疗、投资或购房决策的建议</span></div><div><b>03</b><span>针对具体人的攻击</span></div></div><div class="safety-mini-flow"><span>定清规则与分工</span><i>→</i><span>Agent 按原文判断</span><i>→</i><span>对答案，查漏放与误伤</span></div>', '三轮离线测试后，固定规则下的<strong>12 条新拟样本，判定与建议动作均与人工答案一致（12/12）</strong>；真实公开内容仍待检验。'],
+        link: '查看审核流程与测试记录 →'
+      },
       p2: {
         tags: ['AI Agent 搭建', 'Agent 工作流设计'],
         title: 'Podcast Producer Agent',
@@ -1539,6 +1569,12 @@
         podcastDesc: 'A podcast by Cici and Chris, two 30+ former internet company operators navigating life after Big Tech.',
         podcastSubs: '350 subscribers',
         podcastPlatform: 'Xiaoyuzhou'
+      },
+      safety: {
+        tags: ['Content Safety', 'AI Agent Building'], title: 'Content Safety Agent', subtitle: 'Turning content safety judgment into a testable AI workflow',
+        context: 'Built on my work automating TikTok content safety review and managing human review workflows. <a href="#experience">See my ByteDance experience →</a>',
+        blocks: ['Which posts should an agent review? The goal is to <strong>catch violations without flagging harmless content</strong>, while leaving context-heavy cases to human reviewers.', '<div class="safety-risk-list"><div><b>01</b><span>Off-platform sales</span></div><div><b>02</b><span>Risky medical, investment, or home-buying advice</span></div><div><b>03</b><span>Targeted personal attacks</span></div></div><div class="safety-mini-flow"><span>Set rules and scope</span><i>→</i><span>Agent decides with evidence</span><i>→</i><span>Compare labels and review errors</span></div>', 'Across three offline rounds, the agent’s decisions and recommended actions matched my labels on <strong>12 of 12 new synthetic posts</strong> under fixed rules. Public posts are the next test.'],
+        link: 'Explore the workflow and test results →'
       },
       p2: {
         tags: ['AI Agent Building', 'Agent Workflow Design'],
@@ -1698,8 +1734,11 @@
     setText('.podcast-card-platform', t.p1.podcastPlatform);
 
     const projects = document.querySelectorAll('[data-project]');
-    setProject(projects[0], t.p2);
-    const p2AgentFlow = projects[0]?.querySelector('.p2-agent-flow');
+    setProject(projects[0], t.safety);
+    const safety = projects[0];
+    safety.querySelector('.project-context').innerHTML = t.safety.context;
+    setProject(projects[1], t.p2);
+    const p2AgentFlow = projects[1]?.querySelector('.p2-agent-flow');
     if (p2AgentFlow) {
       p2AgentFlow.setAttribute('aria-label', t.p2.agentFlowAriaLabel);
       p2AgentFlow.querySelector('.p2-agent-speaker').textContent = t.p2.agentFlowSpeaker;
@@ -1726,16 +1765,16 @@
     setText('.project-flow-summary .flow-output', t.p2.output);
     setText('.project-flow-summary .flow-time', t.p2.time);
 
-    setProject(projects[1], t.p3);
-    const demoLabel = projects[1]?.querySelectorAll('.project-block-label')[3];
+    setProject(projects[2], t.p3);
+    const demoLabel = projects[2]?.querySelectorAll('.project-block-label')[3];
     if (demoLabel) demoLabel.textContent = t.p3.demo;
 
-    if (projects[2]) {
-      projects[2].querySelector('.project-title').textContent = t.p4.title;
-      projects[2].querySelector('.project-subtitle').textContent = t.p4.subtitle;
-      projects[2].querySelectorAll('.project-block-label')[0].textContent = t.p4.validation;
-      projects[2].querySelectorAll('.project-block-content')[0].innerHTML = t.p4.body;
-      const live = projects[2].querySelector('[style*="margin-top:6px"]');
+    if (projects[3]) {
+      projects[3].querySelector('.project-title').textContent = t.p4.title;
+      projects[3].querySelector('.project-subtitle').textContent = t.p4.subtitle;
+      projects[3].querySelectorAll('.project-block-label')[0].textContent = t.p4.validation;
+      projects[3].querySelectorAll('.project-block-content')[0].innerHTML = t.p4.body;
+      const live = projects[3].querySelector('[style*="margin-top:6px"]');
       if (live) live.textContent = t.p4.live;
     }
 
